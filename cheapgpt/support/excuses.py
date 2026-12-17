@@ -123,6 +123,8 @@ class ExcuseService:
         name = customer.name.strip().lower()
         if any(previous.customer_name.strip().lower() == name for previous in self._history):
             compensation += " (y otro mas, por cliente reincidente)"
+        if days_down > 7:
+            compensation += " + un mes de descuento"
         excuse = Excuse(
             number=self._counter,
             customer_name=customer.name,
