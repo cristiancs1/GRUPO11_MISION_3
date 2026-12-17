@@ -99,3 +99,13 @@ def test_repeat_customer_name_ignores_case_and_spaces():
     service.generate(Customer(name="Ana", plan="gratis", months_as_customer=0), "chat", "leve", 0)
     again = Customer(name=" ana ", plan="gratis", months_as_customer=0)
     assert service.generate(again, "chat", "leve", 0).compensation.endswith("por cliente reincidente)")
+
+
+def test_descuento_solo_despues_de_siete_dias():
+    customer = Customer("Ana", "gratis", 1)
+
+    week = ExcuseService().generate(customer, "chat", "leve", 7)
+    long_outage = ExcuseService().generate(customer, "chat", "leve", 8)
+
+    assert week.compensation == customer.compensation()
+    assert long_outage.compensation == customer.compensation() + " + un mes de descuento"
